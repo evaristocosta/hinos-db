@@ -27,6 +27,8 @@ Contém os arquivos de migração SQL que constroem o banco de dados de forma in
 - `008_alter_categoria_hinos_coletanea_normal.sql` - Ajusta categorização
 - `009_fix_hinos.sql` - Correções nos dados de hinos
 - `010_add_hinos_avulsos.sql` - Adiciona hinos avulsos
+- `011-create-table-hino-coletanea.sql` - Cria tabela de relacionamento entre hinos e coletâneas
+- `012-remove-columns-and-add-foreign-keys.sql` - Remove colunas desnecessárias e adiciona chaves estrangeiras relacionadas à nova tabela de hinos e coletâneas
 
 > **Importante:** As migrações são executadas em ordem numérica. Nunca modifique migrações já aplicadas. Para fazer alterações, crie uma nova migração.
 
@@ -125,3 +127,4 @@ O banco contém as seguintes tabelas principais:
 - **`coletanea`** - Coletâneas/livros de hinos
 - **`hino`** - Hinos propriamente ditos (tabela central)
 - **`hino_autor`** - Relacionamento entre hinos e autores
+- **`hino_coletanea`** - Relacionamento entre hinos e coletâneas (nova tabela adicionada na migração 011)
