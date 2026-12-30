@@ -40,7 +40,6 @@ class hino {
   tom : TEXT
   texto_cifra : TEXT
   cifra : TEXT
-  categoria_id : INTEGER
   ano_composicao : INTEGER
   date_insert : DATETIME <<NN>>
   date_update : DATETIME <<NN>>
@@ -58,12 +57,13 @@ class hino_coletanea {
   hino_id : INTEGER <<NN>>
   hino_numero : TEXT
   coletanea_id : INTEGER <<NN>>
+  categoria_id : INTEGER
 }
 
-hino }o--|| categoria : categoria_id
 hino_autor }o--|| autor_acao : autor_acao_id
 hino_autor }o--|| hino : hino_id
 hino_autor }o--|| autor : autor_id
+hino_coletanea }o--|| categoria : categoria_id
 hino_coletanea }o--|| coletanea : coletanea_id
 hino_coletanea }o--|| hino : hino_id
 

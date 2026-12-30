@@ -1,3 +1,4 @@
+# https://dbdiagram.io/d/Hinos-DB-6a00c8f854a51d93d3e581ba
 Project "Hinos DB" {
   database_type: 'SQLite'
   note: '''
@@ -59,6 +60,7 @@ Table "hino_coletanea" {
     Número de acordo com a coletânea da qual faz parte (origem).
   ''']
   "coletanea_id" INT
+  "categoria_id" INT
 }
 
 Table "hino" {
@@ -97,7 +99,6 @@ Table "hino" {
     Lista de acordes para execução do hino. Deve ser compatível com o número de marcações ("|") em "texto_cifra".
   ''']
 
-  "categoria_id" INT
   "ano_composicao" INT
   "date_insert" DATETIME [not null]
   "date_update" DATETIME [not null]
@@ -127,8 +128,8 @@ Ref: "hino"."id" < "hino_autor"."hino_id"
 
 Ref: "autor_acao"."id" < "hino_autor"."autor_acao_id"
 
-Ref: "categoria"."id" < "hino"."categoria_id"
-
 Ref: "hino_coletanea"."id" -? "hino"."id"
 
 Ref: "coletanea"."id" ?<? "hino_coletanea"."coletanea_id"
+
+Ref: "categoria"."id" ?<? "hino_coletanea"."categoria_id"

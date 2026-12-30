@@ -42,6 +42,7 @@ entity "hino_coletanea" as hino_coletanea {
   **hino_numero** TEXT
   * **hino_id**: INTEGER <<FK>>
   * **coletanea_id**: INTEGER <<FK>>
+  * **categoria_id**: INTEGER <<FK>>
 }
 
 entity "hino" as hino {
@@ -55,7 +56,6 @@ entity "hino" as hino {
   **tom**: TEXT
   **texto_cifra**: TEXT
   **cifra**: TEXT
-  **categoria_id**: INTEGER <<FK>>
   **ano_composicao**: INTEGER
   * **date_insert**: TEXT
   * **date_update**: TEXT
@@ -73,7 +73,7 @@ entity "hino_autor" as hino_autor {
 hino_autor }o--|| autor : "autor_id"
 hino_autor }o--|| hino : "hino_id"
 hino_autor }o--|| autor_acao : "autor_acao_id"
-hino }o--o| categoria : "categoria_id"
+hino_coletanea }o--o| categoria : "categoria_id"
 hino }o--o| hino_coletanea : "hino_id"
 hino_coletanea }o--o| coletanea : "coletanea_id"
 

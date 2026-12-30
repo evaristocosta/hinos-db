@@ -33,11 +33,9 @@ CREATE TABLE "hino" (
   "tom" TEXT,
   "texto_cifra" TEXT,
   "cifra" TEXT,
-  "categoria_id" INTEGER,
   "ano_composicao" INTEGER,
   "date_insert" DATETIME NOT NULL,
-  "date_update" DATETIME NOT NULL,
-  FOREIGN KEY ("categoria_id") REFERENCES "categoria" ("id")
+  "date_update" DATETIME NOT NULL
 );
 
 CREATE TABLE "hino_autor" (
@@ -55,6 +53,8 @@ CREATE TABLE "hino_coletanea" (
   "hino_id" INTEGER NOT NULL,
   "hino_numero" TEXT,
   "coletanea_id" INTEGER NOT NULL,
+  "categoria_id" INTEGER,
   FOREIGN KEY ("hino_id") REFERENCES "hino" ("id"),
-  FOREIGN KEY ("coletanea_id") REFERENCES "coletanea" ("id")
+  FOREIGN KEY ("coletanea_id") REFERENCES "coletanea" ("id"),
+  FOREIGN KEY ("categoria_id") REFERENCES "categoria" ("id")
 );

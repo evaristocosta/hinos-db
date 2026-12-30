@@ -29,6 +29,7 @@ Contém os arquivos de migração SQL que constroem o banco de dados de forma in
 - `010_add_hinos_avulsos.sql` - Adiciona hinos avulsos
 - `011-create-table-hino-coletanea.sql` - Cria tabela de relacionamento entre hinos e coletâneas
 - `012-remove-columns-and-add-foreign-keys.sql` - Remove colunas desnecessárias e adiciona chaves estrangeiras relacionadas à nova tabela de hinos e coletâneas
+- `013-move-categoria-id-to-hino-coletanea.sql` - Move `categoria_id` de `hino` para `hino_coletanea` para permitir categorias diferentes por coletânea
 
 > **Importante:** As migrações são executadas em ordem numérica. Nunca modifique migrações já aplicadas. Para fazer alterações, crie uma nova migração.
 
