@@ -30,12 +30,12 @@ def load_data() -> pd.DataFrame:
         h.nome,
         h.texto,
         h.texto_processado,
-        h.categoria_id,
+        hc.categoria_id,
         c.nome as categoria
     from 
         hino h
-        left join categoria c on c.id = h.categoria_id
         left join hino_coletanea hc on hc.hino_id = h.id
+        left join categoria c on c.id = hc.categoria_id
     where
         hc.coletanea_id = 1 -- hinos da coletanea padrao
     """

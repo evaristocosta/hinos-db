@@ -21,13 +21,13 @@ def extract(coletanea_id: int | None = None) -> pd.DataFrame:
         h.nome,
         h.texto,
         h.texto_processado,
-        h.categoria_id,
+        hc.categoria_id,
         hc.coletanea_id,
         c.nome as categoria
     from 
         hino h
-        left join categoria c on c.id = h.categoria_id
         left join hino_coletanea hc on hc.hino_id = h.id
+        left join categoria c on c.id = hc.categoria_id
     {where_clause}
     """
 

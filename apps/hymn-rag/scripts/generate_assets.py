@@ -53,7 +53,7 @@ def load_hymns_from_db(db_path: Path, verbose: bool = False) -> List[Document]:
                 h.nome, 
                 hc.hino_numero as numero, 
                 h.texto_processado AS texto,
-                h.categoria_id, 
+                hc.categoria_id, 
                 hc.coletanea_id
             FROM 
                 hino h
